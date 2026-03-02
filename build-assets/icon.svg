@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient definitions -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f1f5f9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#backgroundGradient)" stroke="url(#primaryGradient)" stroke-width="12"/>
+  
+  <!-- Simplified timeline element -->
+  <g transform="translate(100, 200)">
+    <!-- Three progress bars representing case stages -->
+    <rect x="0" y="0" width="312" height="8" rx="4" fill="url(#primaryGradient)" opacity="0.2"/>
+    <rect x="0" y="0" width="140" height="8" rx="4" fill="url(#accentGradient)"/>
+    <rect x="160" y="0" width="80" height="8" rx="4" fill="url(#primaryGradient)" opacity="0.6"/>
+    
+    <!-- Key milestone dots -->
+    <circle cx="0" cy="4" r="8" fill="url(#accentGradient)"/>
+    <circle cx="140" cy="4" r="8" fill="url(#accentGradient)" opacity="0.8"/>
+    <circle cx="240" cy="4" r="8" fill="url(#primaryGradient)" opacity="0.6"/>
+    <circle cx="312" cy="4" r="8" fill="url(#primaryGradient)" opacity="0.4"/>
+  </g>
+  
+  <!-- Main Chinese character 律 (law) - larger and centered -->
+  <text x="256" y="340" font-family="serif" font-size="160" font-weight="800" text-anchor="middle" fill="url(#primaryGradient)">律</text>
+  
+  <!-- Small "1" indicator in bottom right -->
+  <g transform="translate(380, 400)">
+    <circle cx="0" cy="0" r="24" fill="url(#accentGradient)"/>
+    <text x="0" y="8" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="white">1</text>
+  </g>
+</svg>

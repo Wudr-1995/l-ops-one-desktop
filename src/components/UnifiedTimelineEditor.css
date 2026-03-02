@@ -1,0 +1,1278 @@
+/* 统一时间轴编辑器样式 */
+.unified-timeline-editor-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.unified-timeline-editor {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  width: 95vw;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 编辑器头部 */
+.editor-header {
+  padding: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  flex-shrink: 0;
+}
+
+.header-left h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.timeline-info {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 视图模式控制 */
+.view-mode-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-mode-controls label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.view-mode-select {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+/* 缩放控制 */
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.zoom-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #f3f4f6;
+  color: #374151;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.zoom-btn:hover {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.zoom-level {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* 按钮样式 */
+.header-controls .btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.btn-outline:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+/* 🔧 统一：合并时间轴和事件区域 */
+.unified-timeline-area {
+  position: relative;
+  background: linear-gradient(180deg, #fafbfc 0%, #f0f4f8 100%);
+  overflow-x: auto;
+  overflow-y: auto; /* 🔧 修复：支持垂直滚动 */
+  height: 70vh; /* 🔧 设置固定高度确保可以滚动 */
+  max-height: 600px;
+  cursor: grab;
+  flex: 1; /* 🔧 占用剩余空间 */
+  /* 隐藏滚动条 */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.unified-timeline-area::-webkit-scrollbar {
+  display: none;
+}
+
+.unified-timeline-area:active {
+  cursor: grabbing;
+}
+
+.unified-timeline-content {
+  position: relative;
+  height: auto;
+  min-height: 400px;
+  min-width: 1200px;
+}
+
+/* 🔧 新架构：时间轴刻度区域 - 固定在顶部 */
+.timeline-marks {
+  position: sticky; /* 冻结在顶部 */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-bottom: 2px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  min-width: 100%; /* 确保覆盖整个时间轴宽度 */
+}
+
+.timeline-mark {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mark-line {
+  width: 2px;
+  height: 100%;
+  background: #d1d5db;
+}
+
+.timeline-mark.start-mark .mark-line {
+  background: #ef4444;
+  width: 2px;
+}
+
+.mark-label {
+  position: absolute;
+  top: 8px;
+  font-size: 11px;
+  color: #6b7280;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+/* 🔧 更新：时间轴标记样式分类 */
+.timeline-mark.today-mark .mark-label {
+  color: #dc2626;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.timeline-mark.case-start-mark .mark-label {
+  color: #1f2937;
+  font-weight: 600;
+  background: rgba(31, 41, 55, 0.1);
+  border: 1px solid rgba(31, 41, 55, 0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.timeline-mark.overdue-mark .mark-label {
+  color: #dc2626;
+  font-weight: 600;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.timeline-mark.has-event .mark-label {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.timeline-mark.helper-mark .mark-label {
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+/* 🔧 新增：逾期事件数量徽章 */
+.overdue-badge {
+  display: block;
+  font-size: 10px;
+  color: #dc2626;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* 🔧 新增：垂直对齐虚线系统 */
+.vertical-guidelines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5; /* 低于时间轴但高于背景 */
+  pointer-events: none; /* 不影响事件交互 */
+}
+
+.vertical-guideline {
+  position: absolute;
+  width: 2px;
+  top: 60px;
+  pointer-events: none;
+}
+
+.guideline-line {
+  width: 100%;
+  height: 100%;
+  border-left: 1px dashed #d1d5db; /* 默认灰色虚线 */
+}
+
+/* 🔧 更新：垂直虚线样式分类 */
+
+/* 真实今天 - 红色实线 */
+.today-guideline .guideline-line {
+  border-left: 3px solid #ef4444;
+  opacity: 0.9;
+}
+
+/* 案件开始 - 深灰色实线 */
+.case-start-guideline .guideline-line {
+  border-left: 2px solid #374151;
+  opacity: 0.7;
+}
+
+/* 逾期事件 - 红色虚线 */
+.overdue-guideline .guideline-line {
+  border-left: 2px dashed #ef4444;
+  opacity: 0.8;
+  animation: pulse-overdue 2s ease-in-out infinite;
+}
+
+/* 有事件的日期 - 深色虚线 */
+.event-guideline .guideline-line {
+  border-left: 1px dashed #6b7280;
+  opacity: 0.6;
+}
+
+/* 辅助刻度 - 浅色虚线 */
+.helper-guideline .guideline-line {
+  border-left: 1px dashed #e5e7eb;
+  opacity: 0.4;
+}
+
+/* 🔧 新增：逾期虚线脉冲动画 */
+@keyframes pulse-overdue {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* 基准线 */
+.baseline {
+  position: absolute;
+  top: 60px;
+  bottom: 0;
+  z-index: 5;
+}
+
+/* 🔧 简化基准线样式，避免过粗 */
+.baseline-line {
+  width: 2px;
+  height: calc(100% - 60px); /* 不要延伸到底部 */
+  background: rgba(239, 68, 68, 0.6);
+  border-radius: 1px;
+}
+
+.baseline-label {
+  position: absolute;
+  top: 20px;
+  left: 8px;
+  font-size: 12px;
+  color: #dc2626;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+}
+
+/* 🔧 新架构：分离式时间轴样式 */
+
+/* 时间轴刻度区域 */
+.timeline-track {
+  height: 200px;
+  width: 100%;
+  position: relative;
+  min-width: 1200px;
+  overflow: visible;
+}
+
+/* 主轴线 */
+.main-axis {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #E0E0E0;
+  z-index: 50; /* 🔧 确保主轴线在时间节点之上但在事件卡片之下 */
+}
+
+/* 时间节点 */
+.timeline-node {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 60; /* 🔧 确保时间节点在主轴线之上 */
+}
+
+/* 节点标签 */
+.node-label {
+  position: absolute;
+  top: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.relative-time {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.absolute-date {
+  font-size: 12px;
+  font-weight: 400;
+  color: #666666;
+}
+
+/* 节点标记点 */
+.node-marker {
+  position: absolute;
+  top: 86px;
+  width: 6px; /* 🔧 减小尺寸，降低视觉噪音 */
+  height: 6px;
+  background: #94a3b8; /* 🔧 普通节点使用灰色 */
+  border-radius: 50%;
+  z-index: 3;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* 🔧 基准节点（今天）保持红色，突出重要性 */
+.baseline-marker {
+  background: #ef4444;
+  width: 8px; /* 🔧 基准节点稍大 */
+  height: 8px;
+  top: 85px; /* 🔧 微调位置 */
+  box-shadow: 0 2px 6px rgba(239,68,68,0.3);
+}
+
+
+
+.hard-deadline-marker {
+  background: #f59e0b !important;
+  width: 7px !important;
+  height: 7px !important;
+  top: 85.5px !important;
+  box-shadow: 0 2px 4px rgba(245,158,11,0.3) !important;
+}
+
+/* 节点连接线 */
+.node-line {
+  position: absolute;
+  top: 90px;
+  width: 2px;
+  background: #1890FF;
+  z-index: 2;
+}
+
+.baseline-line {
+  background: #FF4D4F;
+}
+
+/* 🔧 移除：不再需要独立的事件区域，已合并到统一时间轴 */
+
+/* 🔧 新增：事件连接线样式 */
+.event-connection-line {
+  transition: opacity 0.2s ease;
+}
+
+.event-connection-line line {
+  transition: stroke-opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+/* 🔧 移除圆点相关样式，简化设计 */
+
+/* 基准节点连接线特殊样式 */
+.baseline-connection line {
+  stroke-width: 2;
+  stroke: #ef4444;
+  stroke-opacity: 0.8;
+}
+
+/* 事件卡片 - 时间轴编辑器中的多行长条形卡片 */
+.timeline-event-card {
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  padding: 12px 12px 8px 12px; /* 调整bottom padding容纳标签行 */
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  height: 95px; /* 增加高度支持4行内容（标题+描述+时间+标签） */
+  width: 250px; /* 🔧 新架构：固定宽度，与JavaScript保持一致 */
+  position: absolute;
+  z-index: 10;
+  display: flex; /* 使用flex布局 */
+  flex-direction: column; /* 改为垂直布局支持多行 */
+  justify-content: space-between; /* 内容均匀分布 */
+}
+
+.timeline-event-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12); /* 4px → 2px, 12px → 6px */
+  border-color: #1890FF;
+  transform: translateY(-0.5px); /* 1px → 0.5px */
+}
+
+/* 🔧 简化：事件卡片hover时高亮对应连接线 */
+.timeline-event-card:hover + .event-connection-line line,
+.timeline-event-card:hover ~ .event-connection-line line {
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+
+.timeline-event-card.today {
+  border: 2px solid #FF4D4F;
+}
+
+.timeline-event-card.selected {
+  border: 2px solid #1890FF;
+  box-shadow: 0 4px 16px rgba(24, 144, 255, 0.2);
+}
+
+/* 硬性截止卡片选中状态的特殊样式 - 覆盖红色边框显示蓝色选中状态 */
+.timeline-event-card.hard-deadline.selected {
+  border: 2px solid #1890FF !important;
+  border-left: 4px solid #1890FF !important;
+  background: linear-gradient(135deg, #e6f3ff 0%, #ffffff 100%) !important;
+  box-shadow: 0 4px 16px rgba(24, 144, 255, 0.3) !important;
+}
+
+/* 硬性截止日期卡片的特殊样式 */
+.timeline-event-card.hard-deadline {
+  border: 2px solid #ef4444 !important;
+  border-left: 4px solid #ef4444 !important; /* 左边框更粗，突出重要性 */
+  background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%) !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15) !important;
+}
+
+.timeline-event-card.hard-deadline:hover {
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+/* 事件标题 - 多行卡片中的标题（第一行） */
+.timeline-event-card .event-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0; /* 标题不收缩 */
+  line-height: 1.2;
+}
+
+.timeline-event-card.today .event-title {
+  color: #FF4D4F;
+}
+
+/* 事件描述 - 多行卡片中的描述（第三行，可为空） */
+.timeline-event-card .event-description {
+  font-size: 10px; /* 减小字体 */
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.1; /* 减少行高 */
+  margin: -2px 0 0 0; /* 负上边距，压缩空间 */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* 限制为1行 */
+  -webkit-box-orient: vertical;
+  flex-shrink: 1;
+  max-height: 12px; /* 限制最大高度 */
+}
+
+/* 事件元信息 - 多行卡片中的元信息（第二行） */
+.timeline-event-card .event-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0; /* 适当的上下间距 */
+  flex-shrink: 0; /* 元信息不收缩 */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 事件标签 - 专门用于显示标签的行（第四行） */
+.timeline-event-card .event-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 0 0; /* 使用负margin向上移动标签行 */
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap; /* 允许标签换行 */
+}
+
+.timeline-event-card .event-days {
+  font-size: 10px;
+  color: #999999;
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.timeline-event-card .event-absolute-date {
+  font-size: 10px;
+  color: #666666;
+  background: #e3f2fd;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
+.status-pending {
+  color: #faad14;
+  background: rgba(250, 173, 20, 0.1);
+}
+
+.status-in_progress {
+  color: #1890ff;
+  background: rgba(24, 144, 255, 0.1);
+}
+
+.status-completed {
+  color: #52c41a;
+  background: rgba(82, 196, 26, 0.1);
+}
+
+/* 时间节点 - 改进为同日垂直布局 */
+.timeline-nodes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 60px;
+  overflow: visible;
+}
+
+/* 🔧 修复节点定位，在day-column内使用相对定位 */
+.timeline-node {
+  position: relative; /* 改为相对定位 */
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 20;
+  animation: node-appear 0.6s ease-out;
+  animation-fill-mode: backwards;
+  /* 确保节点可见 */
+  min-height: 80px;
+  width: 100%;
+  /* 调试完成，恢复正常样式 */
+}
+
+.timeline-node:hover {
+  z-index: 25;
+  transform: translateY(-2px);
+}
+
+.timeline-node.selected {
+  z-index: 30;
+  transform: translateY(-4px);
+}
+
+.timeline-node.hard-deadline .node-content {
+  border-left: 4px solid #ef4444;
+  background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+}
+
+/* 节点指示器 */
+.node-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  margin-top: 8px;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.timeline-node:hover .node-dot {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.timeline-node.hard-deadline .node-dot {
+  background: #ef4444;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+.node-line {
+  flex: 1;
+  width: 2px;
+  background: linear-gradient(180deg, #3b82f6 0%, rgba(59, 130, 246, 0.2) 100%);
+  margin-top: -6px;
+}
+
+.timeline-node.hard-deadline .node-line {
+  background: linear-gradient(180deg, #ef4444 0%, rgba(239, 68, 68, 0.2) 100%);
+}
+
+/* 节点内容 */
+.node-content {
+  position: relative;
+  left: 20px;
+  min-width: 280px;
+  max-width: 380px;
+  background: white !important; /* 确保背景显示 */
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  /* 确保内容可见 */
+  z-index: 10;
+}
+
+.timeline-node:hover .node-content {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-color: #3b82f6;
+}
+
+.timeline-node.selected .node-content {
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+  border-width: 2px;
+}
+
+/* 节点头部 */
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.node-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.node-days {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.timeline-node.hard-deadline .node-days {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* 节点描述 */
+.node-description {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  max-height: 3.6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* 节点元信息 */
+.node-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.node-order {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9ca3af;
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.hard-deadline-badge {
+  font-size: 9px !important;
+  font-weight: 600;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 2px 4px !important;
+  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.reminder-info {
+  font-size: 11px;
+  color: #6b7280;
+  background: rgba(107, 114, 128, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* 🔧 新增：案件状态徽章 */
+.status-badge {
+  font-size: 10px !important;
+  font-weight: 600;
+  padding: 2px 4px !important;
+  border-radius: 4px;
+  border: 1px solid;
+}
+
+.status-completed {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.2);
+}
+
+.status-in_progress {
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+.status-pending {
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+/* 节点操作按钮 */
+.node-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.timeline-node:hover .node-actions,
+.timeline-node.selected .node-actions {
+  opacity: 1;
+}
+
+.node-action-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: #f3f4f6;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.node-action-btn:hover {
+  transform: scale(1.1);
+}
+
+.edit-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* 编辑器底部 - 优化视觉效果 */
+.editor-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #64748b;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.footer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #475569;
+}
+
+
+.stats-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  color: #475569;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  font-size: 12px;
+}
+
+.unsaved-indicator {
+  color: #ea580c;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: rgba(254, 243, 199, 0.8);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  animation: pulse-warning 2s infinite;
+}
+
+@keyframes pulse-warning {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+/* 节点出现动画 */
+@keyframes node-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 拖拽效果 */
+.timeline-node.dragging {
+  opacity: 0.7;
+  transform: rotate(3deg);
+  z-index: 100;
+}
+
+/* 动画效果 */
+.unified-timeline-editor-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.unified-timeline-editor {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* 🔧 迁移Canvas功能：右下角控制器样式 */
+.bottom-right-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.bottom-right-controls .zoom-controls {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.bottom-right-controls .zoom-controls button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  color: #5a6c7d;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.bottom-right-controls .zoom-controls button:hover {
+  background: #f8f9fa;
+  color: #2c3e50;
+}
+
+.bottom-right-controls .zoom-controls span {
+  margin: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2c3e50;
+  min-width: 50px;
+  text-align: center;
+}
+
+.view-controls {
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.view-controls button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.view-controls button:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.view-controls button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.view-controls button.disabled:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 🔧 智能导航箭头样式 - 位于时间轴区域内部 */
+.unified-timeline-area {
+  position: relative; /* 确保导航箭头可以相对定位 */
+}
+
+.footer-navigation {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 24px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.nav-arrow:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+.nav-arrow:active {
+  transform: translateY(0);
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(226, 232, 240, 0.5) !important;
+  color: #94a3b8 !important;
+}
+
+.nav-arrow-left {
+  margin-right: 4px;
+}
+
+.nav-arrow-right {
+  margin-left: 4px;
+}
+
+/* 模式特定样式 */
+.unified-timeline-editor-overlay.case {
+  /* 案件模式特定样式 */
+}
+
+.unified-timeline-editor-overlay.template {
+  /* 模板模式特定样式 */
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .unified-timeline-editor {
+    width: 98vw;
+    height: 95vh;
+  }
+  
+  .node-content {
+    min-width: 240px;
+    max-width: 320px;
+  }
+  
+  .header-controls {
+    gap: 12px;
+  }
+  
+  .header-controls .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .unified-timeline-editor {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+  
+  .editor-header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+  
+  .header-left {
+    text-align: center;
+  }
+  
+  .header-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .node-content {
+    min-width: 200px;
+    max-width: 280px;
+    padding: 12px;
+  }
+  
+  /* 🔧 移动端底部信息栏优化 */
+  .editor-footer {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 16px 20px;
+  }
+  
+  .footer-info {
+    justify-content: center;
+    font-size: 12px;
+  }
+  
+  
+  .stats-item {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  
+  .unsaved-indicator {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  
+  
+  /* 🔧 移动端右下角控制器调整 */
+  .bottom-right-controls {
+    bottom: 10px;
+    right: 10px;
+    scale: 0.9;
+  }
+  
+  /* 🔧 移动端底部导航和统计调整 */
+  .footer-navigation {
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .nav-arrow {
+    width: 28px;
+    height: 22px;
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}

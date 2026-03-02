@@ -1,0 +1,255 @@
+/* 底部横置悬浮导航栏 */
+.floating-navigation {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  padding: 12px 24px;
+  max-width: 800px;
+  z-index: 1000;
+  
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 默认隐藏状态 */
+  transform: translateX(-50%) translateY(calc(100% - 8px));
+  opacity: 0.2;
+}
+
+/* 显示状态 */
+.floating-navigation.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* 隐藏状态 */
+.floating-navigation.hidden {
+  transform: translateX(-50%) translateY(calc(100% - 8px));
+  opacity: 0.2;
+}
+
+/* 鼠标悬停时完全显示 */
+.floating-navigation:hover {
+  opacity: 1 !important;
+  transform: translateX(-50%) translateY(0) !important;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.16);
+}
+
+/* 品牌区域 */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* 导航项目区域 */
+.nav-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #6c757d;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  white-space: nowrap;
+  min-width: fit-content;
+}
+
+.nav-item:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+  transform: translateY(-2px);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.nav-item.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.nav-item-icon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-item-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav-item-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .floating-navigation {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    transform: translateY(calc(100% - 8px));
+    max-width: none;
+    padding: 10px 16px;
+    gap: 16px;
+  }
+  
+  .floating-navigation.hidden {
+    transform: translateY(calc(100% - 8px));
+  }
+  
+  .floating-navigation.visible {
+    transform: translateY(0);
+  }
+  
+  .floating-navigation:hover {
+    transform: translateY(0) !important;
+  }
+  
+  .nav-brand {
+    display: none;
+  }
+  
+  .nav-items {
+    gap: 4px;
+    justify-content: center;
+  }
+  
+  .nav-item {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  
+  .nav-item-label {
+    font-size: 12px;
+  }
+  
+  .nav-item-icon {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-navigation {
+    padding: 8px 12px;
+    gap: 12px;
+  }
+  
+  .nav-items {
+    gap: 2px;
+  }
+  
+  .nav-item {
+    padding: 6px 8px;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 50px;
+    text-align: center;
+  }
+  
+  .nav-item-label {
+    font-size: 10px;
+    line-height: 1;
+  }
+  
+  .nav-item-icon {
+    font-size: 16px;
+  }
+  
+}
+
+/* 暗色主题支持 */
+@media (prefers-color-scheme: dark) {
+  .floating-navigation {
+    background: rgba(45, 45, 45, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .nav-item {
+    color: #a0a0a0;
+  }
+  
+  .nav-item:hover {
+    background: rgba(102, 126, 234, 0.2);
+    color: #8ab4f8;
+  }
+}
+
+/* 动画关键帧 */
+@keyframes slideUp {
+  from {
+    transform: translateX(-50%) translateY(calc(100% + 20px));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-50%) translateY(calc(100% + 20px));
+    opacity: 0;
+  }
+}

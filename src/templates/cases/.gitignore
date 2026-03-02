@@ -1,0 +1,6 @@
+# 忽略具体案件YAML文件，保护客户隐私
+case_*.yaml
+
+# 保留示例文件
+!example_case.yaml
+!README.md

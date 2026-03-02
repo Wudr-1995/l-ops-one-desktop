@@ -1,0 +1,10 @@
+This is a placeholder for favicon.ico
+
+To create a proper favicon.ico file:
+1. Open build-assets/icon-generator.html in a web browser
+2. Generate PNG files for sizes 16x16, 32x32, 48x48
+3. Use an online ICO converter like https://favicon.io/favicon-converter/
+4. Upload one of the PNG files and download the favicon.ico
+5. Replace this placeholder file with the real favicon.ico
+
+Alternatively, rename favicon.svg to favicon.ico as modern browsers support SVG favicons.

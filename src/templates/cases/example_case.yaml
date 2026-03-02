@@ -1,0 +1,143 @@
+# 律运 One 案件时间轴配置文件 - 示例文件
+# 案件名称: 张三诉李四合同纠纷案
+# 导出时间: 2025-08-13T10:00:00.000Z
+# 
+# 此文件包含案件的完整时间轴信息
+# 可通过系统重新导入，支持版本管理和备份恢复
+# 
+
+version: '1.0'
+export_timestamp: '2025-08-13T10:00:00.000Z'
+
+case_info:
+  id: case_20250813_example123
+  name: 张三诉李四合同纠纷案
+  case_number: "(2025)京0105民初12345号"
+  client_info: |
+    当事人：张三
+    联系方式：13800138000
+    地址：北京市朝阳区xxx街道
+  case_type: civil_first_instance
+  status: active
+  assigned_to: 王律师
+  tags: 
+    - 合同纠纷
+    - 民事一审
+    - 紧急
+  template_id: tpl_civil_first_instance
+  case_start_date: '2025-08-13T00:00:00.000Z'
+  created_at: '2025-08-13T10:00:00.000Z'
+  updated_at: '2025-08-13T10:00:00.000Z'
+
+timeline_nodes:
+  - id: node_001_example
+    template_node_id: consultation
+    name: 首次法律咨询
+    description: 当事人咨询，评估案件可行性和胜诉概率
+    due_date: '2025-07-14T00:00:00.000Z'
+    is_hard_deadline: false
+    status: completed
+    priority: medium
+    notes: |
+      已完成初步咨询，案件胜诉概率较高
+      需要收集更多证据材料
+    reminder_settings:
+      enabled: true
+      days_before: [7, 3, 1]
+      notification_methods: ['email', 'system']
+    attachments:
+      - name: 咨询记录.docx
+        path: /documents/case_20250813_example123/consultation_record.docx
+        uploaded_at: '2025-07-14T14:30:00.000Z'
+    completed_at: '2025-07-14T16:00:00.000Z'
+    created_at: '2025-08-13T10:00:00.000Z'
+    updated_at: '2025-07-14T16:00:00.000Z'
+
+  - id: node_002_example
+    template_node_id: contract_signing
+    name: 签订委托代理协议
+    description: 签署委托协议，收取授权材料和代理费用
+    due_date: '2025-08-06T00:00:00.000Z'
+    is_hard_deadline: false
+    status: completed
+    priority: high
+    notes: 已签署委托协议，收取代理费50000元
+    reminder_settings:
+      enabled: true
+      days_before: [3, 1]
+      notification_methods: ['email', 'sms', 'system']
+    attachments:
+      - name: 委托代理协议.pdf
+        path: /documents/case_20250813_example123/agency_agreement.pdf
+        uploaded_at: '2025-08-06T10:30:00.000Z'
+    completed_at: '2025-08-06T11:00:00.000Z'
+    created_at: '2025-08-13T10:00:00.000Z'
+    updated_at: '2025-08-06T11:00:00.000Z'
+
+  - id: node_003_example
+    template_node_id: evidence_collection
+    name: 证据材料收集整理
+    description: 收集合同、付款记录、往来邮件等关键证据
+    due_date: '2025-08-20T00:00:00.000Z'
+    is_hard_deadline: true
+    status: in_progress
+    priority: high
+    notes: |
+      已收集：
+      1. 原始合同文件 ✓
+      2. 银行转账记录 ✓
+      3. 往来邮件记录 (进行中)
+      
+      待收集：
+      1. 第三方证人证言
+      2. 相关发票和收据
+    reminder_settings:
+      enabled: true
+      days_before: [7, 3, 1]
+      notification_methods: ['email', 'sms', 'system']
+    attachments:
+      - name: 合同原件扫描.pdf
+        path: /documents/case_20250813_example123/contract_original.pdf
+        uploaded_at: '2025-08-15T09:00:00.000Z'
+      - name: 银行转账记录.xlsx
+        path: /documents/case_20250813_example123/bank_records.xlsx
+        uploaded_at: '2025-08-15T09:30:00.000Z'
+    completed_at: null
+    created_at: '2025-08-13T10:00:00.000Z'
+    updated_at: '2025-08-15T10:00:00.000Z'
+
+  - id: node_004_example
+    template_node_id: lawsuit_filing
+    name: 起诉材料准备及立案
+    description: 准备起诉状、证据清单，向法院提交立案申请
+    due_date: '2025-08-25T00:00:00.000Z'
+    is_hard_deadline: true
+    status: pending
+    priority: high
+    notes: 等待证据收集完成后开始准备起诉材料
+    reminder_settings:
+      enabled: true
+      days_before: [10, 7, 3, 1]
+      notification_methods: ['email', 'sms', 'system']
+    attachments: []
+    completed_at: null
+    created_at: '2025-08-13T10:00:00.000Z'
+    updated_at: '2025-08-13T10:00:00.000Z'
+
+  - id: node_005_example
+    template_node_id: court_hearing
+    name: 法院开庭审理
+    description: 参加法院开庭，进行法庭辩论
+    due_date: '2025-09-15T00:00:00.000Z'
+    is_hard_deadline: true
+    status: pending
+    priority: high
+    notes: 等待法院排期通知
+    reminder_settings:
+      enabled: true
+      days_before: [15, 7, 3, 1]
+      notification_methods: ['email', 'sms', 'system']
+    attachments: []
+    completed_at: null
+    created_at: '2025-08-13T10:00:00.000Z'
+    updated_at: '2025-08-13T10:00:00.000Z'

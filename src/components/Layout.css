@@ -1,0 +1,68 @@
+.sidebar-subtitle {
+  font-size: 0.85rem;
+  color: #95a5a6;
+  margin-top: 0.25rem;
+}
+
+.nav-divider {
+  height: 1px;
+  background-color: #34495e;
+  margin: 0.5rem 1rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* 平台特定的标题栏适配 */
+.platform-mac .content-header {
+  padding-top: 2rem;
+  background: linear-gradient(to bottom, #f8f9fa 0%, #f8f9fa 28px, #e9ecef 28px, #e9ecef 29px, #f8f9fa 29px);
+}
+
+.platform-mac .sidebar-header {
+  padding-top: 2rem;
+  background: linear-gradient(to bottom, #34495e 0%, #34495e 28px, #2c3e50 28px);
+}
+
+/* Windows特定样式 */
+.platform-windows .content-header {
+  border-bottom: 1px solid #d0d0d0;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+  
+  .sidebar-title {
+    font-size: 1.1rem;
+  }
+  
+  .nav-item {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+  }
+  
+  .sidebar-title,
+  .sidebar-subtitle {
+    display: none;
+  }
+  
+  .nav-item span:last-child {
+    display: none;
+  }
+  
+  .nav-icon {
+    margin-right: 0;
+  }
+}

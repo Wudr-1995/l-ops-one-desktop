@@ -1,0 +1,604 @@
+/* 模板时间轴编辑器样式 */
+.template-timeline-editor-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.template-timeline-editor {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  width: 95vw;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 编辑器头部 */
+.editor-header {
+  padding: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  flex-shrink: 0;
+}
+
+.header-left h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.template-info {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 视图模式控制 */
+.view-mode-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-mode-controls label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.view-mode-select {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+/* 缩放控制 */
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.zoom-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #f3f4f6;
+  color: #374151;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.zoom-btn:hover {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.zoom-level {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* 按钮样式 */
+.header-controls .btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.btn-outline:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+/* 时间轴容器 */
+.timeline-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg, #fafbfc 0%, #f0f4f8 100%);
+  cursor: grab;
+}
+
+.timeline-container:active {
+  cursor: grabbing;
+}
+
+.timeline-content {
+  position: relative;
+  height: 100%;
+  min-width: 100%;
+}
+
+/* 时间轴刻度 */
+.timeline-marks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-bottom: 2px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.timeline-mark {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mark-line {
+  width: 2px;
+  height: 100%;
+  background: #d1d5db;
+}
+
+.timeline-mark.start-mark .mark-line {
+  background: #ef4444;
+  width: 3px;
+}
+
+.mark-label {
+  position: absolute;
+  top: 8px;
+  font-size: 11px;
+  color: #6b7280;
+  text-align: center;
+  white-space: pre-line;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+.timeline-mark.start-mark .mark-label {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* 基准线 */
+.baseline {
+  position: absolute;
+  top: 60px;
+  bottom: 0;
+  z-index: 5;
+}
+
+.baseline-line {
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #ef4444 0%, rgba(239, 68, 68, 0.3) 100%);
+  border-radius: 1.5px;
+}
+
+.baseline-label {
+  position: absolute;
+  top: 20px;
+  left: 8px;
+  font-size: 12px;
+  color: #dc2626;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+}
+
+/* 时间节点 */
+.timeline-nodes {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+  bottom: 60px;
+  overflow: visible;
+}
+
+.timeline-node {
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 20;
+}
+
+.timeline-node:hover {
+  z-index: 25;
+  transform: translateY(-2px);
+}
+
+.timeline-node.selected {
+  z-index: 30;
+  transform: translateY(-4px);
+}
+
+.timeline-node.hard-deadline .node-content {
+  border-left: 4px solid #ef4444;
+  background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+}
+
+/* 节点指示器 */
+.node-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  margin-top: 8px;
+  z-index: 1;
+}
+
+.timeline-node.hard-deadline .node-dot {
+  background: #ef4444;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+.node-line {
+  flex: 1;
+  width: 2px;
+  background: linear-gradient(180deg, #3b82f6 0%, rgba(59, 130, 246, 0.2) 100%);
+  margin-top: -6px;
+}
+
+.timeline-node.hard-deadline .node-line {
+  background: linear-gradient(180deg, #ef4444 0%, rgba(239, 68, 68, 0.2) 100%);
+}
+
+/* 节点内容 */
+.node-content {
+  position: relative;
+  left: 20px;
+  min-width: 280px;
+  max-width: 380px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+}
+
+.timeline-node:hover .node-content {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-color: #3b82f6;
+}
+
+.timeline-node.selected .node-content {
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+  border-width: 2px;
+}
+
+/* 节点头部 */
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.node-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.node-days {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.timeline-node.hard-deadline .node-days {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* 节点描述 */
+.node-description {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  max-height: 3.6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* 节点元信息 */
+.node-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.node-order {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9ca3af;
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.hard-deadline-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.reminder-info {
+  font-size: 11px;
+  color: #6b7280;
+  background: rgba(107, 114, 128, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* 节点操作按钮 */
+.node-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.timeline-node:hover .node-actions,
+.timeline-node.selected .node-actions {
+  opacity: 1;
+}
+
+.node-action-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: #f3f4f6;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.node-action-btn:hover {
+  transform: scale(1.1);
+}
+
+.edit-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* 编辑器底部 */
+.editor-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #e5e7eb;
+  background: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.footer-info {
+  font-style: italic;
+}
+
+.footer-stats {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.unsaved-indicator {
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .template-timeline-editor {
+    width: 98vw;
+    height: 95vh;
+  }
+  
+  .node-content {
+    min-width: 240px;
+    max-width: 320px;
+  }
+  
+  .header-controls {
+    gap: 12px;
+  }
+  
+  .header-controls .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .template-timeline-editor {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+  
+  .editor-header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+  
+  .header-left {
+    text-align: center;
+  }
+  
+  .header-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .node-content {
+    min-width: 200px;
+    max-width: 280px;
+    padding: 12px;
+  }
+  
+  .editor-footer {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+/* 拖拽效果 */
+.timeline-node.dragging {
+  opacity: 0.7;
+  transform: rotate(3deg);
+  z-index: 100;
+}
+
+/* 动画效果 */
+.template-timeline-editor-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.template-timeline-editor {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>L-ops One Icon Generator</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .icon-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .icon-preview img {
+            border: 1px solid #eee;
+        }
+        .download-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+        .size-options {
+            margin: 20px 0;
+        }
+        .size-btn {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            margin: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .size-btn:hover {
+            background: #d97706;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>L-ops One (律运 One) Icon Generator</h1>
+        
+        <h2>Original SVG Icons</h2>
+        <div class="icon-preview">
+            <h4>Main Logo</h4>
+            <object data="logo.svg" type="image/svg+xml" width="128" height="128"></object>
+        </div>
+        
+        <div class="icon-preview">
+            <h4>Icon</h4>
+            <object data="icon.svg" type="image/svg+xml" width="128" height="128"></object>
+        </div>
+        
+        <div class="icon-preview">
+            <h4>Simple Icon</h4>
+            <object data="icon-simple.svg" type="image/svg+xml" width="128" height="128"></object>
+        </div>
+
+        <h2>Generate PNG Icons</h2>
+        <div class="size-options">
+            <p>Click to generate PNG versions:</p>
+            <button class="size-btn" onclick="generateIcon(16)">16px</button>
+            <button class="size-btn" onclick="generateIcon(32)">32px</button>
+            <button class="size-btn" onclick="generateIcon(48)">48px</button>
+            <button class="size-btn" onclick="generateIcon(64)">64px</button>
+            <button class="size-btn" onclick="generateIcon(128)">128px</button>
+            <button class="size-btn" onclick="generateIcon(192)">192px</button>
+            <button class="size-btn" onclick="generateIcon(256)">256px</button>
+            <button class="size-btn" onclick="generateIcon(512)">512px</button>
+        </div>
+
+        <div id="generated-icons"></div>
+
+        <h2>Instructions</h2>
+        <ol>
+            <li>Open this file in a web browser</li>
+            <li>Right-click on the SVG icons and "Save As" to save them</li>
+            <li>Use the size buttons to generate PNG versions</li>
+            <li>Right-click on generated PNGs to save them</li>
+            <li>Use online tools or software to create ICO and ICNS files from the PNGs</li>
+        </ol>
+
+        <h3>Required Files for Application:</h3>
+        <ul>
+            <li><strong>favicon.ico</strong> - 16x16, 32x32, 48x48 combined</li>
+            <li><strong>logo192.png</strong> - 192x192 for web manifest</li>
+            <li><strong>logo512.png</strong> - 512x512 for web manifest</li>
+            <li><strong>icon.icns</strong> - macOS app icon (multiple sizes)</li>
+            <li><strong>icon.ico</strong> - Windows app icon (multiple sizes)</li>
+            <li><strong>icon.png</strong> - 512x512 for Linux</li>
+        </ul>
+    </div>
+
+    <script>
+        function generateIcon(size) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+
+            // Create an image from SVG
+            const svgData = `
+<svg width="${size}" height="${size}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="64" fill="url(#bg)" stroke="url(#primary)" stroke-width="8"/>
+  <rect x="64" y="180" width="384" height="12" rx="6" fill="url(#primary)" opacity="0.2"/>
+  <rect x="64" y="180" width="160" height="12" rx="6" fill="url(#accent)"/>
+  <rect x="240" y="180" width="100" height="12" rx="6" fill="url(#primary)" opacity="0.6"/>
+  <text x="256" y="350" font-family="serif" font-size="180" font-weight="bold" text-anchor="middle" fill="url(#primary)">律</text>
+  <circle cx="420" cy="420" r="32" fill="url(#accent)"/>
+  <text x="420" y="432" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="white">1</text>
+</svg>`;
+
+            const img = new Image();
+            const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(svgBlob);
+
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, size, size);
+                
+                // Create download link
+                canvas.toBlob(function(blob) {
+                    const link = document.createElement('a');
+                    link.download = `icon-${size}.png`;
+                    link.href = URL.createObjectURL(blob);
+                    
+                    const container = document.getElementById('generated-icons');
+                    const preview = document.createElement('div');
+                    preview.className = 'icon-preview';
+                    preview.innerHTML = `
+                        <h4>${size}x${size}</h4>
+                        <img src="${link.href}" width="${Math.min(size, 64)}" height="${Math.min(size, 64)}">
+                        <br>
+                        <button class="download-btn" onclick="this.previousElementSibling.previousElementSibling.click()">Download PNG</button>
+                    `;
+                    
+                    preview.querySelector('img').onclick = function() {
+                        link.click();
+                    };
+                    
+                    container.appendChild(preview);
+                });
+                
+                URL.revokeObjectURL(url);
+            };
+            
+            img.src = url;
+        }
+    </script>
+</body>
+</html>

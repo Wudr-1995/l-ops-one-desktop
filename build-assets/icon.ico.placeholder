@@ -1,0 +1,8 @@
+Placeholder for Windows icon file (icon.ico)
+
+To create icon.ico:
+1. Generate PNG files in sizes: 16, 24, 32, 48, 64, 128, 256
+2. Use online converter like https://favicon.io/favicon-converter/
+3. Or use ImageMagick: magick convert icon-16.png icon-32.png icon-48.png icon.ico
+
+Temporary: You can rename icon-simple.svg to icon.ico for development testing.
