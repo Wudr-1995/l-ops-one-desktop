@@ -2,6 +2,7 @@
  * CaseService 单元测试
  */
 
+// Mock DatabaseService
 const mockDatabaseService = {
   all: jest.fn(),
   get: jest.fn(),
@@ -17,7 +18,18 @@ const mockDatabaseService = {
 
 jest.mock('../services/databaseService', () => mockDatabaseService);
 
-const CaseService = require('../services/caseService').default;
+// Mock window.electronAPI
+const mockSyncCaseToYaml = jest.fn();
+Object.defineProperty(global, 'window', {
+  value: {
+    electronAPI: {
+      syncCaseToYaml: mockSyncCaseToYaml
+    }
+  },
+  writable: true
+});
+
+const CaseService = require('../services/caseService');
 
 describe('CaseService', () => {
   beforeEach(() => {

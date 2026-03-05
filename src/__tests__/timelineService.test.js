@@ -2,7 +2,7 @@
  * TimelineService 单元测试
  */
 
-// 由于 TimelineService 依赖 Electron 环境，我们需要 mock 相关模块
+// Mock DatabaseService
 const mockDatabaseService = {
   all: jest.fn(),
   get: jest.fn(),
@@ -16,11 +16,20 @@ const mockDatabaseService = {
   })
 };
 
-// Mock DatabaseService
 jest.mock('../services/databaseService', () => mockDatabaseService);
 
-// 现在可以安全导入 TimelineService
-const TimelineService = require('../services/timelineService').default;
+// Mock window.electronAPI
+const mockSyncCaseToYaml = jest.fn();
+Object.defineProperty(global, 'window', {
+  value: {
+    electronAPI: {
+      syncCaseToYaml: mockSyncCaseToYaml
+    }
+  },
+  writable: true
+});
+
+const TimelineService = require('../services/timelineService');
 
 describe('TimelineService', () => {
   beforeEach(() => {
@@ -99,23 +108,11 @@ describe('TimelineService', () => {
       };
 
       mockDatabaseService.run.mockResolvedValue({ lastID: 'node_new', changes: 1 });
-
-      // Mock window.electronAPI
-      const originalElectronAPI = global.window?.electronAPI;
-      global.window = {
-        electronAPI: {
-          syncCaseToYaml: jest.fn().mockResolvedValue(true)
-        }
-      };
+      mockSyncCaseToYaml.mockResolvedValue(true);
 
       await TimelineService.createTimelineNode(mockNodeData);
 
-      expect(global.window.electronAPI.syncCaseToYaml).toHaveBeenCalledWith('case_123');
-
-      // 恢复原始状态
-      if (originalElectronAPI) {
-        global.window.electronAPI = originalElectronAPI;
-      }
+      expect(mockSyncCaseToYaml).toHaveBeenCalledWith('case_123');
     });
   });
 
@@ -148,23 +145,12 @@ describe('TimelineService', () => {
       mockDatabaseService.get.mockResolvedValue({ case_id: 'case_123' });
       mockDatabaseService.run.mockResolvedValue({ changes: 1 });
 
-      const originalElectronAPI = global.window?.electronAPI;
-      global.window = {
-        electronAPI: {
-          syncCaseToYaml: jest.fn().mockResolvedValue(true)
-        }
-      };
-
       await TimelineService.deleteTimelineNode(mockNodeId);
 
       expect(mockDatabaseService.run).toHaveBeenCalledWith(
         'DELETE FROM timeline_nodes WHERE id = ?',
         [mockNodeId]
       );
-
-      if (originalElectronAPI) {
-        global.window.electronAPI = originalElectronAPI;
-      }
     });
   });
 
