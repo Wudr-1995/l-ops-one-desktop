@@ -73,8 +73,15 @@ describe('TimelineService', () => {
       const mockError = new Error('数据库错误');
       mockDatabaseService.all.mockRejectedValue(mockError);
 
+      // 临时禁用 console.error 避免测试输出噪音
+      const originalError = console.error;
+      console.error = jest.fn();
+
       await expect(TimelineService.getTimelineNodes(mockCaseId))
         .rejects.toThrow('数据库错误');
+
+      // 恢复 console.error
+      console.error = originalError;
     });
   });
 

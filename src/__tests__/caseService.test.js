@@ -273,9 +273,16 @@ describe('CaseService', () => {
     it('应该在模板不存在时抛出异常', async () => {
       mockDatabaseService.get.mockResolvedValue(null);
 
+      // 临时禁用 console.error 避免测试输出噪音
+      const originalError = console.error;
+      console.error = jest.fn();
+
       await expect(
         CaseService.generateTimelineFromTemplate('case_1', 'non_existent')
       ).rejects.toThrow('模板不存在');
+
+      // 恢复 console.error
+      console.error = originalError;
     });
   });
 });
